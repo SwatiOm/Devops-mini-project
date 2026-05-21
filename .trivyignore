@@ -1,0 +1,4 @@
+# Add CVE IDs here to suppress them in Trivy scans.
+# Always document WHY a CVE is suppressed (link to ticket, justification).
+# Example:
+# CVE-2023-12345  # No fix available; not exploitable in our use case. Ticket: SEC-789

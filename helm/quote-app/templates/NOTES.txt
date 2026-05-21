@@ -1,0 +1,24 @@
+🚀 Quote of the Day API deployed!
+
+1. Get the application URL:
+{{- if contains "NodePort" .Values.service.type }}
+   export NODE_PORT=$(kubectl get -n {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "quote-app.fullname" . }})
+   export NODE_IP=$(kubectl get nodes -o jsonpath="{.items[0].status.addresses[0].address}")
+   echo "App URL: http://$NODE_IP:$NODE_PORT"
+   echo "Try: curl http://$NODE_IP:$NODE_PORT/quote"
+{{- else if contains "ClusterIP" .Values.service.type }}
+   kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "quote-app.fullname" . }} 5000:{{ .Values.service.port }}
+   echo "Visit http://localhost:5000"
+{{- end }}
+
+2. Check pod status:
+   kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/name={{ include "quote-app.name" . }}
+
+3. Tail logs:
+   kubectl -n {{ .Release.Namespace }} logs -f -l app.kubernetes.io/name={{ include "quote-app.name" . }}
+
+{{- if .Values.serviceMonitor.enabled }}
+
+4. Prometheus is scraping /metrics every {{ .Values.serviceMonitor.interval }}.
+   Check targets at: http://<prometheus-host>:9090/targets
+{{- end }}

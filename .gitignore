@@ -1,0 +1,44 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Environments
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Secrets - NEVER commit
+kubeconfig
+*.pem
+*.key
+aws-creds.json
+.aws/
+
+# Build artifacts
+test-results.xml
+trivy-report.txt
+coverage.xml
+.coverage
+htmlcov/
+
+# Helm
+*.tgz
+charts/
